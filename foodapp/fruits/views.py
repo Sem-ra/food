@@ -1,5 +1,6 @@
 from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import redirect, render
+from django.urls import reverse
 
 # Create your views here.
 data={
@@ -23,8 +24,31 @@ def home_(request):
 def home(request):
     return HttpResponse("Fruits: Homepage")
 
-def about(request):
-    return HttpResponse("Fruits: İnformation about Fruits")
+# def about(request):
+#     return HttpResponse("Fruits: İnformation about Fruits")
+
+dataAbout={
+    "hakkinda":"yemek hakkinda her şey",
+    "about":"food about",
+}
+
+def getFruitByAbout(request,about):
+    try:
+        text=dataAbout[about]
+        return HttpResponse(text)
+    except KeyError:
+        return HttpResponseNotFound("aboutta bulunamadı")
+    
+def getFruitByAboutId(request,aboutId):
+    text_list= list(dataAbout.keys())
+    about=text_list[aboutId-1]
+    redirect_url=reverse('about_bilgiler',args=[about])
+    return redirect(redirect_url)
+    # return redirect('/fruits/about/'+ about) 
+
+
+
+
 
 # def types(request):
 #     return HttpResponse ("Fruits Types: Citrus Fruits, Tropical Fruits, Berries, Stone Fruits, Pome Fruits, Melons ")
@@ -82,7 +106,7 @@ def getFruitBySeason(request,season):
     try:
         text=dataSeason[season]
         return HttpResponse(text)
-    except:
+    except KeyError:
         return HttpResponseNotFound("Season sayfasında bulunamadı")
 
 def getFruitBySeasonId(request,season_Id):
@@ -90,13 +114,35 @@ def getFruitBySeasonId(request,season_Id):
     if season_Id > len(text_list):
         return HttpResponseNotFound("bu index için sayfa bulunamadı")
     season=text_list[season_Id-1]
-    return redirect('/fruits/season/' + season)
+    redirect_url=reverse('season_gelen', args=[season])
+    return redirect(redirect_url)
+    # return redirect('/fruits/season/' + season)
 
 def byUsage(request):
     return HttpResponse("Fruits By Usage")
 
-def nutritionAndHealth(request):
-    return HttpResponse("Fruits vitamin and mineral content and calories")
+# def nutritionAndHealth(request):
+#     return HttpResponse("Fruits vitamin and mineral content and calories")
 
+dataNutrition={
+    "vitamin":"nutrition vitamin",
+    "mineral":"nutrition mineral",
+
+}
+
+def getFruitByNutrition(request,nutrition):
+    try:
+        text=dataNutrition[nutrition]
+        return HttpResponse(text)
+    except KeyError:
+        return HttpResponseNotFound(" getFruitByNutrition sayfası bulunamdı.")
+
+
+def getFruitByNutritionId(request,nutritionId):
+    text_list=list(dataNutrition.keys())  
+    nutrition=text_list[nutritionId-1]
+    redirect_url=reverse('nutrition_gelen',args=[nutrition])
+    return redirect(redirect_url)
+    # return redirect('/fruits/nutrition/' + nutrition)   
 
 
